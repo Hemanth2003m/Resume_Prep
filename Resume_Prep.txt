@@ -1,0 +1,34 @@
+TechHub Experiance :
+
+"During my AWS internship, I worked on setting up cloud infrastructure using different AWS services.
+
+First, I used EC2 to host applications, RDS to manage the database, S3 for storage, and VPC to create an isolated network environment. I also used IAM to manage user permissions and access.
+
+I configured an Application Load Balancer to distribute incoming traffic between multiple EC2 instances, which helped improve availability.
+
+For security, I configured security groups and restricted unnecessary public access to instances and resources.
+
+I also worked on cost optimization by identifying and reducing unnecessary resource usage, which helped reduce costs by around 30%."
+
+
+1. Why did you use an Application Load Balancer?
+
+To distribute incoming traffic across multiple EC2 instances and avoid depending on a single server.
+
+2. What is the difference between a Security Group and NACL?
+- Security Group: Works at the instance level and is stateful.
+- NACL: Works at the subnet level and is stateless.
+
+3. How did you secure your EC2 instances?
+
+By configuring security groups, allowing only required ports, restricting SSH access, and avoiding unnecessary public exposure.
+
+4. How did you reduce costs by 30%?
+
+By identifying unused resources, selecting appropriate instance sizes, and avoiding unnecessary resource usage.
+
+5. What is the purpose of VPC?
+
+VPC provides an isolated virtual network in AWS where we can control IP ranges, subnets, routing, and network security.
+
+The architecture is Here : "C:\Users\HEMANTH\Downloads\Highly Available AWS Web App Architecture.png"
