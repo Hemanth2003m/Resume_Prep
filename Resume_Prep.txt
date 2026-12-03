@@ -1,4 +1,4 @@
-TechHub Experiance :
+-----TechHub Experiance :
 
 "During my AWS internship, I worked on setting up cloud infrastructure using different AWS services.
 
@@ -11,24 +11,173 @@ For security, I configured security groups and restricted unnecessary public acc
 I also worked on cost optimization by identifying and reducing unnecessary resource usage, which helped reduce costs by around 30%."
 
 
-1. Why did you use an Application Load Balancer?
+-----1. Why did you use an Application Load Balancer?
 
 To distribute incoming traffic across multiple EC2 instances and avoid depending on a single server.
 
-2. What is the difference between a Security Group and NACL?
+-------2. What is the difference between a Security Group and NACL?
 - Security Group: Works at the instance level and is stateful.
 - NACL: Works at the subnet level and is stateless.
 
-3. How did you secure your EC2 instances?
+------3. How did you secure your EC2 instances?
 
 By configuring security groups, allowing only required ports, restricting SSH access, and avoiding unnecessary public exposure.
 
-4. How did you reduce costs by 30%?
+------4. How did you reduce costs by 30%?
 
 By identifying unused resources, selecting appropriate instance sizes, and avoiding unnecessary resource usage.
 
-5. What is the purpose of VPC?
+------5. What is the purpose of VPC?
 
 VPC provides an isolated virtual network in AWS where we can control IP ranges, subnets, routing, and network security.
 
 The architecture is Here : "C:\Users\HEMANTH\Downloads\Highly Available AWS Web App Architecture.png"
+
+------Projects :
+
+------Cloud-Native CI/CD Pipeline for Spring Boot Application
+
+I developed a CI/CD pipeline to automate the deployment of a Spring Boot application on AWS.
+
+I used GitHub Actions to automate the build and deployment process. Whenever I pushed code to the main branch, GitHub Actions automatically triggered the workflow.
+
+The workflow built the Spring Boot application, created a Docker image, and pushed that image to Amazon ECR.
+
+Then, the EC2 instance pulled the latest Docker image from ECR and ran the application inside a Docker container.
+
+I also configured IAM-based permissions to securely access AWS resources.
+
+Through this automation, I reduced the deployment time from more than 15 minutes to under 5 minutes and eliminated most of the manual deployment steps.
+
+What happens at each stage?
+Stage	What happens	Technology
+1. Code push	Developer pushes code	GitHub
+2. Trigger	Workflow starts automatically	GitHub Actions
+3. Build	Compiles Spring Boot project	Maven
+4. Image creation	Packages application into an image	Docker
+5. Image storage	Pushes image to repository	Amazon ECR
+6. Deployment	EC2 pulls and runs the image	EC2 + Docker
+
+4. Important interview questions
+These are the questions I would prepare first.
+GitHub Actions
+Q1. What is GitHub Actions?
+
+It is a CI/CD automation platform that allows us to automate tasks such as building, testing, and deploying applications.
+
+Q2. How does GitHub Actions know when code is pushed?
+
+We configure a workflow YAML file inside:
+.github/workflows/deploy.yml
+
+
+For example:
+name: Spring Boot CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+
+This triggers the workflow whenever code is pushed to the main branch.
+
+-----Q3. What is a workflow?
+
+A workflow is an automated process defined in a YAML file. It contains jobs and steps that execute specific tasks.
+Docker
+-----Q4. Why did you use Docker?
+
+Docker packages the application and its dependencies into a container, ensuring consistent execution across different environments.
+
+-----Q5. What is the difference between a Docker image and a container?
+- Image: A packaged template containing the application and dependencies.
+- Container: A running instance of that image.
+-----Q6. Why not directly deploy the JAR file on EC2?
+
+Docker provides a consistent runtime environment, simplifies deployment, and makes application version management easier.
+Amazon ECR
+-----Q7. What is Amazon ECR?
+
+Amazon Elastic Container Registry is a managed AWS service used to store and manage Docker images.
+
+-----Q8. Why did you use ECR instead of Docker Hub?
+
+ECR integrates with AWS IAM, making it easier to manage permissions and securely access container images from EC2.
+EC2
+-----Q9. How does EC2 get the Docker image from ECR?
+
+The EC2 instance authenticates with ECR using AWS permissions, pulls the required image, and runs it as a Docker container.
+
+-----Q10. What happens when you push new code?
+
+GitHub Actions builds a new Docker image, pushes it to ECR, and the deployment process updates the running application on EC2.
+Security
+-----Q11. How did you secure AWS credentials?
+
+By using secure credentials and IAM-based permissions rather than hardcoding AWS credentials in the source code.
+
+-----Q12. What is the principle of least privilege?
+
+Giving a user or service only the permissions required to perform its specific task.
+
+-----Q1. How did you reduce deployment time from 15 minutes to under 5 minutes?
+
+Answer:
+
+"Earlier, deployment involved several manual steps, including building the application, preparing the deployment package, transferring it to EC2, and restarting the application. By automating these steps through GitHub Actions and Docker, I reduced manual effort and deployment time."
+
+-----Q2. What does 100% automated image publishing mean?
+
+Answer:
+
+"Every push to the main branch triggered the configured workflow, which automatically built and published the Docker image to ECR, provided the workflow completed successfully."
+
+-----Q3. What happens if the Docker image build fails?
+
+Answer:
+
+"The workflow stops at the failed step, and the image publishing and deployment stages should not proceed. We can inspect the GitHub Actions logs to identify and fix the issue."
+
+-----Q4. What if the new Docker image doesn't work?
+
+Answer:
+
+"I would check the container logs, identify the issue, and redeploy the previously working image version if necessary."
+
+-----6. Five commands you should understand
+Command	Purpose
+docker build	Build Docker image
+docker images	List available images
+docker push	Push image to ECR
+docker pull	Download image from ECR
+docker run	Start a container
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
